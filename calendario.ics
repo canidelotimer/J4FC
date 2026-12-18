@@ -40,30 +40,42 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:vespera-2026-12-24@estudo-familia
-DTSTAMP:20260101T000000Z
-SEQUENCE:0
+DTSTAMP:20261218T222950Z
+SEQUENCE:1
 DTSTART;TZID=Europe/Lisbon:20261223T090000
 DURATION:PT15M
-SUMMARY:Amanhã há estudo em família
-DESCRIPTION:Amanhã às 20:30. Ainda falta escolher a matéria: respondam 
- ao quiz ou abram a app › Alterar esta semana.
+SUMMARY:Amanhã há estudo: Filipenses 4:6\, 7 — “Não se preocupem co
+ m nada”
+DESCRIPTION:Amanhã às 20:30 — As necessidades da nossa família: Filip
+ enses 4:6\, 7 — “Não se preocupem com nada”\nhttps://www.jw.org/pt
+ -pt/ensinos-biblicos/textos-biblicos/filipenses-4-6-7/\n\nHá alguma alte
+ ração? Abram a app › Alterar esta semana.
+URL:https://www.jw.org/pt-pt/ensinos-biblicos/textos-biblicos/filipenses-4
+ -6-7/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã há estudo em família
+DESCRIPTION:Amanhã há estudo: Filipenses 4:6\, 7 — “Não se preocupe
+ m com nada”
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estudo-2026-12-24@estudo-familia
-DTSTAMP:20260101T000000Z
-SEQUENCE:0
+DTSTAMP:20261218T222950Z
+SEQUENCE:1
 DTSTART;TZID=Europe/Lisbon:20261224T203000
 DURATION:PT60M
-SUMMARY:Estudo em família
-DESCRIPTION:Matéria por escolher na app.
+SUMMARY:Estudo em família — Filipenses 4:6\, 7 — “Não se preocupem
+  com nada”
+DESCRIPTION:As necessidades da nossa família\nFilipenses 4:6\, 7 — “N
+ ão se preocupem com nada”\nhttps://www.jw.org/pt-pt/ensinos-biblicos/t
+ extos-biblicos/filipenses-4-6-7/
+URL:https://www.jw.org/pt-pt/ensinos-biblicos/textos-biblicos/filipenses-4
+ -6-7/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Estudo em família
+DESCRIPTION:Estudo em família — Filipenses 4:6\, 7 — “Não se preoc
+ upem com nada”
 TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
