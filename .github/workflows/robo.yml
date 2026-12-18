@@ -1,0 +1,44 @@
+name: Robô do Estudo em Família
+# Corre de 2 em 2 horas: atualiza o calendário (calendario.ics) e, uma vez por semana,
+# vai buscar matérias novas ao jw.org (materias.json). Depois publica a app no GitHub Pages.
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: robo-estudo
+  cancel-in-progress: false
+jobs:
+  robo:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install paho-mqtt cryptography
+      - name: Calendário e matérias novas
+        env:
+          FAMILIA_CODIGO: ${{ vars.FAMILIA_CODIGO || 'A8F9-ZE9Q' }}
+        run: python robo/robo.py
+      - name: Guardar alterações
+        run: |
+          git config user.name "robo-estudo"
+          git config user.email "robo-estudo@users.noreply.github.com"
+          git add calendario.ics materias.json
+          git diff --cached --quiet || (git commit -m "Robô: calendário e matérias" && git push)
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
