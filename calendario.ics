@@ -1,0 +1,277 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Estudo em Familia//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Estudo em Família
+X-WR-TIMEZONE:Europe/Lisbon
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-PUBLISHED-TTL:PT1H
+BEGIN:VTIMEZONE
+TZID:Europe/Lisbon
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:WEST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:WET
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:quiz-2026-12-24@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20261218T200000
+DURATION:PT15M
+SUMMARY:Quiz do estudo em família
+DESCRIPTION:Abram a app Estudo em Família e respondam ao quiz da semana.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quiz do estudo em família
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vespera-2026-12-24@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20261223T090000
+DURATION:PT15M
+SUMMARY:Amanhã há estudo em família
+DESCRIPTION:Amanhã às 20:30. Ainda falta escolher a matéria: respondam 
+ ao quiz ou abram a app › Alterar esta semana.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã há estudo em família
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:estudo-2026-12-24@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20261224T203000
+DURATION:PT60M
+SUMMARY:Estudo em família
+DESCRIPTION:Matéria por escolher na app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Estudo em família
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:quiz-2026-12-31@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20261225T200000
+DURATION:PT15M
+SUMMARY:Quiz do estudo em família
+DESCRIPTION:Abram a app Estudo em Família e respondam ao quiz da semana.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quiz do estudo em família
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vespera-2026-12-31@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20261230T090000
+DURATION:PT15M
+SUMMARY:Amanhã há estudo em família
+DESCRIPTION:Amanhã às 20:30. Ainda falta escolher a matéria: respondam 
+ ao quiz ou abram a app › Alterar esta semana.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã há estudo em família
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:estudo-2026-12-31@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20261231T203000
+DURATION:PT60M
+SUMMARY:Estudo em família
+DESCRIPTION:Matéria por escolher na app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Estudo em família
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vespera-2027-01-07@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270106T090000
+DURATION:PT15M
+SUMMARY:Amanhã há estudo: JW Broadcasting — programa mensal
+DESCRIPTION:Amanhã às 20:30 — JW Broadcasting — programa mensal\nhtt
+ ps://www.jw.org/pt-pt/biblioteca/videos/#pt-pt/categories/StudioMonthlyPr
+ ograms\n\nHá alguma alteração? Abram a app › Alterar esta semana.
+URL:https://www.jw.org/pt-pt/biblioteca/videos/#pt-pt/categories/StudioMon
+ thlyPrograms
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã há estudo: JW Broadcasting — programa mensal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:estudo-2027-01-07@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270107T203000
+DURATION:PT60M
+SUMMARY:Estudo em família — JW Broadcasting — programa mensal
+DESCRIPTION:JW Broadcasting — programa mensal\nhttps://www.jw.org/pt-pt/
+ biblioteca/videos/#pt-pt/categories/StudioMonthlyPrograms
+URL:https://www.jw.org/pt-pt/biblioteca/videos/#pt-pt/categories/StudioMon
+ thlyPrograms
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Estudo em família — JW Broadcasting — programa mensal
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:quiz-2027-01-14@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270108T200000
+DURATION:PT15M
+SUMMARY:Quiz do estudo em família
+DESCRIPTION:Abram a app Estudo em Família e respondam ao quiz da semana.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quiz do estudo em família
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vespera-2027-01-14@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270113T090000
+DURATION:PT15M
+SUMMARY:Amanhã há estudo em família
+DESCRIPTION:Amanhã às 20:30. Ainda falta escolher a matéria: respondam 
+ ao quiz ou abram a app › Alterar esta semana.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã há estudo em família
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:estudo-2027-01-14@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270114T203000
+DURATION:PT60M
+SUMMARY:Estudo em família
+DESCRIPTION:Matéria por escolher na app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Estudo em família
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:quiz-2027-01-21@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270115T200000
+DURATION:PT15M
+SUMMARY:Quiz do estudo em família
+DESCRIPTION:Abram a app Estudo em Família e respondam ao quiz da semana.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quiz do estudo em família
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vespera-2027-01-21@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270120T090000
+DURATION:PT15M
+SUMMARY:Amanhã há estudo em família
+DESCRIPTION:Amanhã às 20:30. Ainda falta escolher a matéria: respondam 
+ ao quiz ou abram a app › Alterar esta semana.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã há estudo em família
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:estudo-2027-01-21@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270121T203000
+DURATION:PT60M
+SUMMARY:Estudo em família
+DESCRIPTION:Matéria por escolher na app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Estudo em família
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:quiz-2027-01-28@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270122T200000
+DURATION:PT15M
+SUMMARY:Quiz do estudo em família
+DESCRIPTION:Abram a app Estudo em Família e respondam ao quiz da semana.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quiz do estudo em família
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vespera-2027-01-28@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270127T090000
+DURATION:PT15M
+SUMMARY:Amanhã há estudo em família
+DESCRIPTION:Amanhã às 20:30. Ainda falta escolher a matéria: respondam 
+ ao quiz ou abram a app › Alterar esta semana.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã há estudo em família
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:estudo-2027-01-28@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270128T203000
+DURATION:PT60M
+SUMMARY:Estudo em família
+DESCRIPTION:Matéria por escolher na app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Estudo em família
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

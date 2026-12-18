@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a605c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Estudo">
+<title>Estudo em Família</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#24302e;--mute:#6d7a77;--line:#e6dfd0;--teal:#2a605c;--teal2:#e3efec;--gold:#e8b05c;--ok:#3d7a5a;--warn:#b5566b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 30px)}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+header img{width:44px;height:44px;border-radius:11px}
+header h1{font-size:20px;margin:0;line-height:1.1}
+header .sub{font-size:13px;color:var(--mute)}
+header .sp{flex:1}
+.dot{width:10px;height:10px;border-radius:50%;background:#bbb;display:inline-block}
+.dot.on{background:var(--ok)}
+.icon-btn{border:0;background:var(--card);border:1px solid var(--line);border-radius:12px;width:42px;height:42px;font-size:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 8px}
+.big{font-size:22px;font-weight:700;margin:2px 0}
+.mute{color:var(--mute);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:13px;background:var(--teal2);color:var(--teal);font-weight:600}
+.who{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--teal);color:#fff;margin-top:10px;text-align:center;text-decoration:none}
+.btn.sec{background:var(--teal2);color:var(--teal)}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
+.tema{border-left:5px solid var(--teal);padding-left:12px;margin:10px 0}
+.tema .t{font-size:13px;font-weight:700}
+.tema .ti{font-size:19px;font-weight:700;margin:4px 0}
+ol.guia{margin:8px 0 0;padding-left:20px}ol.guia li{margin:4px 0}
+.nota{background:#fbf6ea;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:14px}
+.list .it{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.list .it:first-child{border-top:0}
+.list .d{width:62px;flex:none;font-weight:700;font-size:14px}
+.list .x{flex:1;font-size:14px}
+.list .x small{display:block;color:var(--mute)}
+.sheet{position:fixed;inset:0;background:rgba(20,30,28,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.sheet.show{display:flex}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 20px)}
+.panel h3{margin:0 0 4px;font-size:20px}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-size:15px}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.q{font-size:18px;font-weight:700;margin:16px 0 2px}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:var(--gold);width:0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:80;display:none}
+.center{text-align:center}
+.hint{font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon-192.png" alt="">
+    <div><h1>Estudo em Família</h1><div class="sub" id="hdrNames">quintas-feiras · 20:30</div></div>
+    <div class="sp"></div>
+    <span class="dot" id="dot" title="Ligação"></span>
+    <button class="icon-btn" id="btnCfg" aria-label="Definições">⚙️</button>
+  </header>
+
+  <div id="main"></div>
+
+  <div class="card">
+    <h2>Próximas quintas-feiras</h2>
+    <div class="list" id="agenda"></div>
+  </div>
+
+  <div class="card">
+    <h2>Estudos anteriores</h2>
+    <div class="list" id="hist"><div class="mute">Ainda não há estudos registados.</div></div>
+  </div>
+
+  <div class="hint center">Matérias só do jw.org e da Biblioteca Online (wol.jw.org).</div>
+</div>
+
+<!-- Definições -->
+<div class="sheet" id="cfgSheet"><div class="panel">
+  <h3>Definições</h3>
+  <div class="mute">Os dois telemóveis têm de ter o mesmo código da família.</div>
+  <label>Quem és tu?</label>
+  <div class="chips" id="roleChips">
+    <button class="chip" data-role="A">Sou o marido</button>
+    <button class="chip" data-role="B">Sou a esposa</button>
+  </div>
+  <label>Nome do marido</label><input id="nameA" autocomplete="off">
+  <label>Nome da esposa</label><input id="nameB" autocomplete="off">
+  <label>Código da família</label><input id="code" autocapitalize="characters" autocomplete="off" spellcheck="false">
+  <button class="btn" id="saveCfg">Guardar</button>
+  <button class="btn sec" id="icsBtn">📅 Ligar ao calendário do iPhone</button>
+  <div class="hint">O calendário atualiza-se sozinho: sexta às 20:00 lembra o quiz, quarta às 9:00 avisa “amanhã há estudo” com a matéria, e quinta mostra o estudo à hora marcada. Ao subscrever no iPhone, desligue “Remover alarmes”.</div>
+  <button class="btn ghost" id="closeCfg">Fechar</button>
+</div></div>
+
+<!-- Quiz -->
+<div class="sheet" id="quizSheet"><div class="panel">
+  <h3 id="quizTitle">Como correu a semana?</h3>
+  <div class="mute" id="quizSub"></div>
+  <div class="prog"><i id="quizProg"></i></div>
+  <div id="quizBody"></div>
+  <div class="row2">
+    <button class="btn ghost" id="qBack">Voltar</button>
+    <button class="btn" id="qNext">Seguinte</button>
+  </div>
+</div></div>
+
+<!-- Alterar esta semana -->
+<div class="sheet" id="altSheet"><div class="panel">
+  <h3>Alterar esta semana</h3>
+  <div class="mute">O que mudar aqui muda nos dois telemóveis e no calendário.</div>
+  <label>O que vamos estudar?</label>
+  <div class="chips" id="altTema">
+    <button class="chip" data-t="pregacao">📖 Pregação</button>
+    <button class="chip" data-t="casal">❤️ Nós os dois</button>
+    <button class="chip" data-t="necessidades">🏡 Necessidades</button>
+    <button class="chip" data-t="broadcast">📺 JW Broadcasting</button>
+    <button class="chip" data-t="skip">⏸ Sem estudo</button>
+  </div>
+  <div id="altListaWrap"><label>Matéria</label><div class="chips" id="altLista" style="flex-direction:column;align-items:stretch"></div></div>
+  <label>Ou colem um link do jw.org / wol.jw.org</label>
+  <input id="altUrl" inputmode="url" placeholder="https://www.jw.org/pt-pt/…" autocomplete="off">
+  <input id="altTitulo" placeholder="Título (opcional)" style="margin-top:8px" autocomplete="off">
+  <label>Dia e hora desta semana</label>
+  <div class="row2"><select id="altDia" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff"></select>
+  <input id="altHora" type="time" style="flex:1"></div>
+  <div class="row2"><button class="btn ghost" id="altCancel">Cancelar</button><button class="btn" id="altSave">Guardar</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="biblioteca.js"></script>
+<script src="mqtt.min.js"></script>
+<script>
+'use strict';
+const DEFAULT_CODE = 'A8F9-ZE9Q';
+const BROKERS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ───────── estado local ─────────
+let cfg = load('fam.cfg', {code: DEFAULT_CODE, role: '', nameA: '', nameB: 'Catarina'});
+let db  = load('fam.db',  {q: {}, r: {}});   // q[data][A|B] = respostas ; r[data] = resultado
+function load(k, d){ try { return Object.assign(d, JSON.parse(localStorage.getItem(k)) || {}); } catch(e){ return d; } }
+function save(){ try { localStorage.setItem('fam.cfg', JSON.stringify(cfg)); localStorage.setItem('fam.db', JSON.stringify(db)); } catch(e){} }
+const nameOf = r => (r === 'A' ? cfg.nameA : cfg.nameB) || (r === 'A' ? 'Marido' : 'Esposa');
+const other = r => r === 'A' ? 'B' : 'A';
+
+// ───────── datas ─────────
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const fmt = s => { const d = parse(s); return d.getDate() + ' ' + MES[d.getMonth()]; };
+function nextThursday(now = new Date()){
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let diff = (4 - d.getDay() + 7) % 7;
+  if (diff === 0 && now.getHours() >= 22) diff = 7;   // depois das 22h passa para a semana seguinte
+  d.setDate(d.getDate() + diff); return d;
+}
+const isBroadcast = s => parse(s).getDate() <= 7;       // 1.ª quinta-feira do mês
+const weekIdx = s => Math.floor(parse(s).getTime() / 6048e5);
+
+// ───────── cifra (AES-CBC) e tópicos ─────────
+const enc = new TextEncoder(), dec = new TextDecoder();
+let KEY = null, BASE = '';
+async function sha(s){ return new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s))); }
+async function setupCrypto(){
+  const c = cfg.code.trim().toUpperCase();
+  KEY = await crypto.subtle.importKey('raw', await sha('familia-msg|' + c), 'AES-CBC', false, ['encrypt', 'decrypt']);
+  BASE = 'familia/' + [...await sha('familia-topic|' + c)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+}
+async function seal(obj){
+  const iv = crypto.getRandomValues(new Uint8Array(16));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-CBC', iv}, KEY, enc.encode(JSON.stringify(obj))));
+  const all = new Uint8Array(16 + ct.length); all.set(iv); all.set(ct, 16);
+  let s = ''; all.forEach(b => s += String.fromCharCode(b)); return btoa(s);
+}
+async function open_(txt){
+  const raw = Uint8Array.from(atob(txt), c => c.charCodeAt(0));
+  const pt = await crypto.subtle.decrypt({name: 'AES-CBC', iv: raw.slice(0, 16)}, KEY, raw.slice(16));
+  return JSON.parse(dec.decode(pt));
+}
+
+// ───────── ligação (MQTT, mensagens retidas) ─────────
+let clients = [];
+function connect(){
+  clients.forEach(c => { try { c.end(true); } catch(e){} });
+  clients = BROKERS.map(url => {
+    const c = mqtt.connect(url, {clientId: 'fam_' + Math.random().toString(16).slice(2, 10), clean: true, reconnectPeriod: 4000, connectTimeout: 8000});
+    c.on('connect', () => { c.subscribe(BASE + '/#', {qos: 1}); dot(); flushOut(); });
+    c.on('close', dot); c.on('offline', dot);
+    c.on('message', (t, p) => onMsg(t, p.toString()));
+    return c;
+  });
+}
+function dot(){ $('dot').classList.toggle('on', clients.some(c => c.connected)); }
+let outbox = load('fam.out', {});   // tópico → payload por enviar
+function publish(sub, obj){
+  seal(obj).then(p => { outbox[sub] = p; localStorage.setItem('fam.out', JSON.stringify(outbox)); flushOut(); });
+}
+function flushOut(){
+  const live = clients.filter(c => c.connected); if (!live.length) return;
+  for (const [sub, p] of Object.entries(outbox)){
+    live.forEach(c => c.publish(BASE + '/' + sub, p, {qos: 1, retain: true}));
+    delete outbox[sub];
+  }
+  localStorage.setItem('fam.out', JSON.stringify(outbox));
+}
+async function onMsg(topic, payload){
+  if (!topic.startsWith(BASE + '/') || !payload) return;
+  let o; try { o = await open_(payload); } catch(e){ return; }
+  const parts = topic.slice(BASE.length + 1).split('/');
+  if (parts[0] === 'q' && parts.length === 3){
+    const [, d, r] = parts; db.q[d] = db.q[d] || {};
+    const cur = db.q[d][r];
+    if (!cur || (o.t || 0) > (cur.t || 0)) db.q[d][r] = o;
+    if (o.nome && r !== cfg.role){ if (r === 'A') cfg.nameA = o.nome; else cfg.nameB = o.nome; }
+  } else if (parts[0] === 'r' && parts.length === 2){
+    mergeResult(parts[1], o);
+  } else if (parts[0] === 'n' && parts.length === 2){   // nome de cada um
+    if (parts[1] !== cfg.role && o.nome){ if (parts[1] === 'A') cfg.nameA = o.nome; else cfg.nameB = o.nome; }
+  }
+  save(); maybeDecide(); render();
+}
+function better(a, b){ // fica sempre a alteração mais recente (vale para os dois telemóveis)
+  if (!a) return b; if (!b) return a;
+  return (b.t || 0) > (a.t || 0) ? b : a;
+}
+function mergeResult(d, o){ db.r[d] = better(db.r[d], o); }
+
+// ───────── escolha da matéria ─────────
+const SENT_TAGS = {desanimado:['desanimo','alegria'], receio:['medo','coragem'], semtempo:['tempo','metodo'], animado:['zelo','amor'], normal:['metodo']};
+const NEC_TAGS = {stress:['stress','preocupacoes'], cansaco:['cansaco'], saude:['saude'], estudo:['estudo'], familia:['familia'], solidao:['solidao'], preocupacoes:['preocupacoes','oracao'], tempo:['tempo']};
+function analyse(answers){
+  const score = {pregacao: 0, casal: 0, necessidades: 0}, tags = {};
+  const tag = (l, w = 1) => l.forEach(x => tags[x] = (tags[x] || 0) + w);
+  answers.forEach(a => {
+    score.pregacao += ({muito: 0, pouco: 1, nada: 2})[a.prPart] ?? 0;
+    score.pregacao += ({animado: 0, normal: .5, desanimado: 2, receio: 2, semtempo: 1.5})[a.prSent] ?? 0;
+    tag(SENT_TAGS[a.prSent] || []); if (a.prPart === 'nada') tag(['alegria', 'zelo']);
+    score.casal += (5 - (a.casCom || 4)) * .75 + (a.casPend === 'sim' ? 2 : 0) + (({sim: 0, mais: 1, nao: 2})[a.casVal] ?? 0);
+    if ((a.casCom || 5) <= 3) tag(['comunicacao', 'tempo']);
+    if (a.casPend === 'sim') tag(['desentendimento', 'perdao', 'paz'], 1.5);
+    if (a.casVal && a.casVal !== 'sim') tag(['valorizado', 'respeito', 'amor']); else tag(['uniao'], .5);
+    const nec = (a.nec || []).filter(x => x !== 'nada');
+    score.necessidades += nec.length * .9 + (5 - (a.geral || 4)) * .5;
+    nec.forEach(n => tag(NEC_TAGS[n] || []));
+    if (score[a.pref] !== undefined) score[a.pref] += 1.5;
+  });
+  return {score, tags};
+}
+function usedIds(){ const s = new Set(); Object.values(db.r).forEach(r => { if (r && r.id) s.add(r.id); (r.trocas || []).forEach(x => s.add(x)); }); return s; }
+function lastUsed(){ const m = {}; Object.entries(db.r).forEach(([k, r]) => { if (r && r.id && (!m[r.id] || k > m[r.id])) m[r.id] = k; }); return m; }
+const snap = m => ({id: m.id, titulo: m.titulo, url: m.url, tipo: m.tipo || ''});
+const matOf = r => BIBLIOTECA.find(x => x.id === r.id) || {titulo: r.titulo, url: r.url, tipo: r.tipo};
+function chooseTema(d, score){
+  const ym = d.slice(0, 7), prev = Object.keys(db.r).filter(x => x < d).sort().pop();
+  const usedMonth = new Set(Object.entries(db.r).filter(([k, r]) => k.slice(0, 7) === ym && k < d && TEMAS[r.tema]).map(([, r]) => r.tema));
+  const order = ['pregacao', 'casal', 'necessidades'], rot = weekIdx(d) % 3;
+  return order.map((t, i) => ({t, s: score[t] - (usedMonth.has(t) ? 10 : 0) - (prev && db.r[prev] && db.r[prev].tema === t ? 1 : 0), o: (i - rot + 3) % 3}))
+    .sort((a, b) => b.s - a.s || a.o - b.o)[0].t;
+}
+function chooseItem(d, tema, tags, extraExclude = []){
+  const used = usedIds(); extraExclude.forEach(x => used.add(x));
+  let pool = BIBLIOTECA.filter(m => m.tema === tema && !used.has(m.id));
+  if (!pool.length){ // já se usaram todas: volta a usar as que foram usadas há mais tempo
+    const ex = new Set(extraExclude), lu = lastUsed();
+    pool = BIBLIOTECA.filter(m => m.tema === tema && !ex.has(m.id)).sort((a, b) => (lu[a.id] || '').localeCompare(lu[b.id] || '')).slice(0, 8);
+  }
+  const rot = weekIdx(d);
+  // as matérias escolhidas à mão vêm primeiro; as que o robô vai buscar ao jw.org vêm depois
+  return pool.map((m, i) => ({m, s: m.tags.reduce((a, t) => a + (tags[t] || 0), 0) - (m.auto ? .6 : 0), o: (i + rot) % pool.length}))
+    .sort((a, b) => b.s - a.s || a.o - b.o)[0]?.m;
+}
+function putResult(d, n){ db.r[d] = n; save(); publish('r/' + d, n); render(); }
+function maybeDecide(){
+  const d = ymd(nextThursday());
+  if (isBroadcast(d) || db.r[d]) return;
+  const q = db.q[d] || {};
+  if (!q.A || !q.B) return;
+  decide(d, [q.A, q.B]);
+}
+function decide(d, answers, forceTema){
+  const {score, tags} = analyse(answers);
+  const tema = forceTema || chooseTema(d, score), item = chooseItem(d, tema, tags);
+  if (!item) return;
+  const prev = db.r[d];
+  putResult(d, {tema, ...snap(item), t: Date.now(), v: (prev && prev.v || 0) + 1, trocas: [], feito: false, dia: prev && prev.dia, hora: prev && prev.hora});
+}
+function swap(){
+  const d = ymd(nextThursday()), r = db.r[d]; if (!r || !TEMAS[r.tema]) return;
+  const q = db.q[d] || {}, {tags} = analyse([q.A, q.B].filter(Boolean));
+  const trocas = [...(r.trocas || []), r.id];
+  const item = chooseItem(d, r.tema, tags, trocas);
+  if (!item || item.id === r.id){ toast('Não há outra matéria deste tema por usar.'); return; }
+  putResult(d, {...r, ...snap(item), trocas, v: (r.v || 1) + 1, t: Date.now()});
+}
+function markDone(d){
+  const r = db.r[d] || {tema: 'broadcast', id: 'bc', ...{titulo: BROADCASTING.titulo, url: BROADCASTING.url}, v: 0, trocas: []};
+  putResult(d, {...r, feito: !r.feito, v: (r.v || 0) + 1, t: Date.now()});
+}
+const DIAS = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function whenText(d, r){
+  const dia = (r && r.dia) || d, hora = (r && r.hora) || '20:30', now = new Date();
+  const dd = parse(dia), nm = ymd(now) === dia ? 'Hoje' : DIAS[dd.getDay()][0].toUpperCase() + DIAS[dd.getDay()].slice(1) + ', ' + fmt(dia);
+  return nm + ' · ' + hora;
+}
+
+// ───────── alterar esta semana ─────────
+let alt = {};
+function openAlt(){
+  const d = ymd(nextThursday()), r = db.r[d];
+  const tema = r ? r.tema : (isBroadcast(d) ? 'broadcast' : '');
+  alt = {d, tema, id: r && TEMAS[r.tema] ? r.id : '', dia: (r && r.dia) || d, hora: (r && r.hora) || '20:30', url: '', titulo: ''};
+  if (r && r.custom){ alt.url = r.url; alt.titulo = r.titulo; alt.id = ''; }
+  // dias possíveis: de sexta (6 dias antes) até quinta
+  const D = parse(d); let opts = '';
+  for (let i = -6; i <= 0; i++){ const x = new Date(D); x.setDate(D.getDate() + i); const k = ymd(x); if (k < ymd(new Date())) continue;
+    opts += `<option value="${k}">${DIAS[x.getDay()]}, ${fmt(k)}</option>`; }
+  $('altDia').innerHTML = opts; $('altDia').value = alt.dia; if (!$('altDia').value) $('altDia').value = d;
+  $('altHora').value = alt.hora; $('altUrl').value = alt.url; $('altTitulo').value = alt.titulo;
+  drawAlt(); $('altSheet').classList.add('show');
+}
+function drawAlt(){
+  document.querySelectorAll('#altTema .chip').forEach(b => b.classList.toggle('on', b.dataset.t === alt.tema));
+  const box = $('altLista');
+  if (!TEMAS[alt.tema]){ box.innerHTML = ''; $('altListaWrap').style.display = 'none'; return; }
+  $('altListaWrap').style.display = '';
+  const used = usedIds(), cur = db.r[alt.d];
+  const list = BIBLIOTECA.filter(m => m.tema === alt.tema).sort((a, b) => (used.has(a.id) && !(cur && cur.id === a.id)) - (used.has(b.id) && !(cur && cur.id === b.id)) || (a.auto ? 1 : 0) - (b.auto ? 1 : 0));
+  box.innerHTML = `<button class="chip ${alt.id === '' && !alt.url ? 'on' : ''}" data-id="">✨ Escolher automaticamente</button>` +
+    list.map(m => `<button class="chip ${alt.id === m.id ? 'on' : ''}" data-id="${m.id}" style="text-align:left;border-radius:12px">${esc(m.titulo)}${used.has(m.id) && !(cur && cur.id === m.id) ? ' <small>(já estudado)</small>' : ''}${m.auto ? ' <small>· novo</small>' : ''}</button>`).join('');
+  box.querySelectorAll('.chip').forEach(b => b.onclick = () => { alt.id = b.dataset.id; $('altUrl').value = ''; $('altTitulo').value = ''; drawAlt(); });
+}
+document.querySelectorAll('#altTema .chip').forEach(b => b.onclick = () => { alt.tema = b.dataset.t; alt.id = ''; drawAlt(); });
+$('altCancel').onclick = () => $('altSheet').classList.remove('show');
+$('altSave').onclick = () => {
+  const d = alt.d, r = db.r[d], dia = $('altDia').value || d, hora = $('altHora').value || '20:30';
+  const url = $('altUrl').value.trim(), titulo = $('altTitulo').value.trim();
+  const base = {t: Date.now(), v: ((r && r.v) || 0) + 1, trocas: [], feito: false, dia: dia === d ? undefined : dia, hora: hora === '20:30' ? undefined : hora, alterado: nameOf(cfg.role)};
+  if (url){
+    let host = ''; try { host = new URL(url).hostname; } catch(e){}
+    if (!/(^|\.)jw\.org$/.test(host)){ toast('Só links do jw.org ou do wol.jw.org.'); return; }
+    if (!TEMAS[alt.tema]) alt.tema = 'necessidades';
+    putResult(d, {...base, tema: alt.tema, id: 'u' + Date.now().toString(36), titulo: titulo || 'Matéria escolhida por nós', url, tipo: 'Escolhida por nós', custom: true});
+  } else if (alt.tema === 'broadcast'){
+    putResult(d, {...base, tema: 'broadcast', id: 'bc', titulo: BROADCASTING.titulo, url: BROADCASTING.url});
+  } else if (alt.tema === 'skip'){
+    putResult(d, {...base, tema: 'skip', id: 'skip', titulo: 'Sem estudo esta semana', url: ''});
+  } else if (TEMAS[alt.tema]){
+    if (alt.id){ const m = BIBLIOTECA.find(x => x.id === alt.id); putResult(d, {...base, tema: alt.tema, ...snap(m)}); }
+    else if (r && r.tema === alt.tema && TEMAS[r.tema]) putResult(d, {...r, ...base, trocas: r.trocas || []});
+    else { const q = db.q[d] || {}; const {tags} = analyse([q.A, q.B].filter(Boolean)); const m = chooseItem(d, alt.tema, tags); if (!m) return; putResult(d, {...base, tema: alt.tema, ...snap(m)}); }
+  } else if (r){ putResult(d, {...r, ...base, trocas: r.trocas || [], feito: r.feito}); }
+  else { toast('Escolhe o que querem estudar.'); return; }
+  $('altSheet').classList.remove('show'); toast('Alterado nos dois telemóveis.');
+};
+
+// ───────── ecrã principal ─────────
+function render(){
+  $('hdrNames').textContent = (cfg.nameA || 'Marido') + ' & ' + (cfg.nameB || 'Esposa') + ' · quintas 20:30';
+  const now = new Date(), D = nextThursday(now), d = ymd(D);
+  const friday = now.getDay() === 5, r = db.r[d];
+  const when = whenText(d, r);
+  const altBtn = `<button class="btn ghost" onclick="openAlt()">✏️ Alterar esta semana</button>`;
+  const changed = r && r.alterado ? `<div class="hint">Alterado por ${esc(r.alterado)}.</div>` : '';
+  let h = '';
+  if (!cfg.role){
+    h = `<div class="card"><h2>Bem-vindos</h2><div class="big">Vamos começar</div>
+      <div class="mute">Abra as definições e diga quem é. Faça o mesmo no telemóvel da outra pessoa, com o mesmo código.</div>
+      <button class="btn" onclick="openCfg()">Configurar</button></div>`;
+  } else if (r && r.tema === 'skip'){
+    h = `<div class="card"><h2>Esta semana</h2><div class="big">Sem estudo</div><div class="mute">Combinaram não fazer o estudo nesta semana.</div>${changed}${altBtn}</div>`;
+  } else if ((r && r.tema === 'broadcast') || (!r && isBroadcast(d))){
+    h = `<div class="card"><h2>Próximo estudo</h2><div class="big">${when}</div>
+      <div class="tema" style="border-color:#7a5aa8"><div class="t" style="color:#7a5aa8">📺 ${isBroadcast(d) ? '1.ª quinta-feira do mês' : 'Escolhido por vocês'}</div>
+      <div class="ti">${esc(BROADCASTING.titulo)}</div><div class="mute">Vejam juntos o programa do mês.</div></div>
+      <a class="btn" href="${BROADCASTING.url}" target="_blank" rel="noopener">Abrir no jw.org</a>
+      <div class="row2"><button class="btn ${r && r.feito ? 'sec' : 'ghost'}" onclick="markDone('${d}')">${r && r.feito ? '✔ Visto' : 'Marcar como visto'}</button>
+      <button class="btn ghost" onclick="openAlt()">✏️ Alterar</button></div>${changed}</div>`;
+  } else {
+    const q = db.q[d] || {}, me = cfg.role;
+    const st = x => q[x] ? '✔' : '⏳';
+    const people = `<div class="who"><span class="pill">${st('A')} ${esc(nameOf('A'))}</span><span class="pill">${st('B')} ${esc(nameOf('B'))}</span></div>`;
+    if (r && TEMAS[r.tema]){
+      const m = matOf(r), T = TEMAS[r.tema];
+      const AJ = Object.fromEntries(QUESTIONS.find(x => x.k === 'ajuda').opts);
+      const pedidos = ['A', 'B'].filter(x => q[x] && ((q[x].ajuda || []).length || q[x].ajudaTxt)).map(x =>
+        `<div class="nota">💬 <b>${esc(nameOf(x))} pede ${x === 'A' ? 'à' : 'ao'} ${esc(nameOf(other(x)))}:</b> ${esc((q[x].ajuda || []).map(k => AJ[k]).filter(Boolean).join(' · '))}${q[x].ajudaTxt ? `${(q[x].ajuda || []).length ? '<br>' : ''}“${esc(q[x].ajudaTxt)}”` : ''}</div>`).join('');
+      const notas = pedidos + ['A', 'B'].filter(x => q[x] && q[x].nota).map(x => `<div class="nota"><b>${esc(nameOf(x))}:</b> ${esc(q[x].nota)}</div>`).join('');
+      h = `<div class="card"><h2>Próximo estudo</h2><div class="big">${when}</div>
+        <div class="tema" style="border-color:${T.cor}"><div class="t" style="color:${T.cor}">${T.icone} ${esc(T.nome)}</div>
+        <div class="ti">${esc(m.titulo)}</div><div class="mute">${esc(m.tipo)}</div></div>
+        <a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Abrir a matéria</a>
+        <div style="margin-top:14px"><b>Para conversarem no fim</b><ol class="guia">${T.guia.map(g => `<li>${esc(g)}</li>`).join('')}</ol></div>
+        ${notas}
+        <div class="row2"><button class="btn sec" onclick="swap()">Trocar matéria</button>
+        <button class="btn ${r.feito ? 'sec' : 'ghost'}" onclick="markDone('${d}')">${r.feito ? '✔ Feito' : 'Marcar feito'}</button></div>${altBtn}${changed}</div>`;
+    } else if (!q[me]){
+      h = `<div class="card"><h2>Próximo estudo</h2><div class="big">${when}</div>
+        <div class="mute">${friday ? 'Hoje é sexta — dia do quiz! ' : ''}Respondam os dois ao quiz da semana e a matéria aparece logo a seguir.</div>
+        ${people}<button class="btn" onclick="startQuiz()">Responder ao quiz</button>
+        <button class="btn ghost" onclick="openAlt()">Escolher já, sem quiz</button></div>`;
+    } else {
+      h = `<div class="card"><h2>Próximo estudo</h2><div class="big">${when}</div>
+        <div class="mute">Já respondeste. Falta ${esc(nameOf(other(me)))} responder no telemóvel ${me === 'A' ? 'dela' : 'dele'}.</div>
+        ${people}<button class="btn ghost" onclick="startQuiz(true)">Rever as minhas respostas</button>
+        <button class="btn ghost" onclick="decide('${d}', [db.q['${d}']['${me}']])">Não esperar — escolher já com as minhas respostas</button></div>`;
+    }
+  }
+  $('main').innerHTML = h;
+
+  // agenda
+  let a = '';
+  for (let i = 0; i < 6; i++){
+    const x = new Date(D); x.setDate(D.getDate() + 7 * i); const k = ymd(x), r = db.r[k];
+    let lab = r && r.tema === 'skip' ? '<span class="mute">sem estudo</span>' : r && TEMAS[r.tema] ? TEMAS[r.tema].icone + ' ' + esc(matOf(r).titulo) : (r && r.tema === 'broadcast') || (!r && isBroadcast(k)) ? '📺 JW Broadcasting' : '<span class="mute">a decidir pelo quiz</span>';
+    const mud = r && (r.dia || r.hora) ? `<small>${esc(whenText(k, r))}</small>` : '';
+    a += `<div class="it"><div class="d">${fmt(k)}</div><div class="x">${lab}${mud}</div></div>`;
+  }
+  $('agenda').innerHTML = a;
+
+  // histórico
+  const past = Object.keys(db.r).filter(k => k < d).sort().reverse().slice(0, 10);
+  $('hist').innerHTML = past.length ? past.map(k => {
+    const r = db.r[k];
+    if (r.tema === 'broadcast') return `<div class="it"><div class="d">${fmt(k)}</div><div class="x">📺 JW Broadcasting</div><div>${r.feito ? '✔' : ''}</div></div>`;
+    if (!TEMAS[r.tema]) return `<div class="it"><div class="d">${fmt(k)}</div><div class="x mute">sem estudo</div></div>`;
+    const m = matOf(r);
+    return `<div class="it"><div class="d">${fmt(k)}</div><div class="x"><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.titulo)}</a><small>${TEMAS[r.tema].nome}</small></div><div>${r.feito ? '✔' : ''}</div></div>`;
+  }).join('') : '<div class="mute">Ainda não há estudos registados.</div>';
+}
+
+// ───────── quiz ─────────
+const QUESTIONS = [
+  {k: 'geral', q: 'No geral, como correu a tua semana?', type: 'scale', labels: ['Muito difícil', '', '', '', 'Muito boa']},
+  {k: 'prPart', q: 'Quanto participaste na pregação esta semana?', type: 'one', opts: [['muito','Bastante'],['pouco','Um pouco'],['nada','Quase nada']]},
+  {k: 'prSent', q: 'Como te sentes em relação à pregação?', type: 'one', opts: [['animado','Animado(a)'],['normal','Normal'],['desanimado','Desanimado(a)'],['receio','Com receio'],['semtempo','Sem tempo']]},
+  {k: 'casCom', q: 'Como achas que esteve a nossa comunicação como casal?', type: 'scale', labels: ['Fraca', '', '', '', 'Ótima']},
+  {k: 'casVal', q: 'Sentiste-te amado(a) e valorizado(a) esta semana?', type: 'one', opts: [['sim','Sim'],['mais','Mais ou menos'],['nao','Nem por isso']]},
+  {k: 'casPend', q: 'Ficou alguma coisa por conversar ou resolver entre nós?', type: 'one', opts: [['nao','Não'],['sim','Sim']]},
+  {k: 'nec', q: 'O que pesou mais esta semana? (podes escolher várias)', type: 'many', opts: [['stress','Stress'],['cansaco','Cansaço'],['saude','Saúde'],['preocupacoes','Preocupações'],['tempo','Falta de tempo'],['estudo','Pouco estudo pessoal'],['familia','Família / pais'],['solidao','Sentir-me sozinho(a)'],['nada','Nada de especial']]},
+  {k: 'pref', q: 'Se pudesses escolher, que tema gostavas de estudar?', type: 'one', opts: [['pregacao','Pregação'],['casal','Nós os dois'],['necessidades','Necessidades da família'],['tanto','Tanto faz']]},
+  {k: 'ajuda', q: () => `Dá a tua opinião: o que é que ${nameOf(other(cfg.role))} pode fazer no próximo estudo para te ajudar a ti? (opcional)`, type: 'many', optional: true,
+   opts: [['ouvir','Ouvir-me com mais atenção'],['orar','Orarmos juntos no início'],['preparar','Prepararmos a matéria antes'],['calma','Estudar com calma, sem telemóveis'],['exemplos','Falarmos de exemplos práticos'],['elogio','Dizer-me o que faço bem'],['sentir','Perguntar-me como me sinto'],['aplicar','Decidirmos juntos uma coisa para aplicar']]},
+  {k: 'ajudaTxt', q: () => `Queres sugerir mais alguma coisa a ${nameOf(other(cfg.role))}? (opcional — vai ver no estudo)`, type: 'text', ph: 'Ex.: gostava que me ajudasses a…'},
+  {k: 'nota', q: 'Queres deixar uma nota para o estudo? (opcional — os dois vão ver)', type: 'text', ph: 'Ex.: gostava de falarmos sobre…'}
+];
+let qi = 0, ans = {};
+function startQuiz(review){
+  const d = ymd(nextThursday()); const prev = (db.q[d] || {})[cfg.role];
+  ans = review && prev ? JSON.parse(JSON.stringify(prev)) : {nec: [], ajuda: []}; qi = 0;
+  $('quizSub').textContent = 'Para o estudo de quinta, ' + fmt(d) + ' · ' + nameOf(cfg.role);
+  $('quizSheet').classList.add('show'); drawQ();
+}
+function drawQ(){
+  const Q = QUESTIONS[qi]; let h = `<div class="q">${esc(typeof Q.q === 'function' ? Q.q() : Q.q)}</div>`;
+  if (Q.type === 'scale'){
+    h += `<div class="chips">${[1,2,3,4,5].map(n => `<button class="chip ${ans[Q.k] === n ? 'on' : ''}" data-v="${n}" style="min-width:52px">${n}</button>`).join('')}</div>
+      <div class="mute" style="display:flex;justify-content:space-between;margin-top:6px"><span>1 = ${Q.labels[0]}</span><span>5 = ${Q.labels[4]}</span></div>`;
+  } else if (Q.type === 'one' || Q.type === 'many'){
+    const sel = v => Q.type === 'many' ? (ans[Q.k] || []).includes(v) : ans[Q.k] === v;
+    h += `<div class="chips">${Q.opts.map(([v, l]) => `<button class="chip ${sel(v) ? 'on' : ''}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  } else {
+    h += `<textarea id="qText" rows="3" maxlength="300" placeholder="${esc(Q.ph || '')}">${esc(ans[Q.k] || '')}</textarea>`;
+  }
+  $('quizBody').innerHTML = h;
+  $('quizProg').style.width = ((qi) / QUESTIONS.length * 100) + '%';
+  $('qBack').textContent = qi ? 'Voltar' : 'Cancelar';
+  $('qNext').textContent = qi === QUESTIONS.length - 1 ? 'Enviar' : 'Seguinte';
+  $('quizBody').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    const v = Q.type === 'scale' ? Number(b.dataset.v) : b.dataset.v;
+    if (Q.type === 'many'){
+      let l = ans[Q.k] || [];
+      if (v === 'nada') l = l.includes('nada') ? [] : ['nada'];
+      else { l = l.filter(x => x !== 'nada'); l = l.includes(v) ? l.filter(x => x !== v) : [...l, v]; }
+      ans[Q.k] = l; drawQ();
+    } else { ans[Q.k] = v; drawQ(); setTimeout(() => { if (qi < QUESTIONS.length - 1) { qi++; drawQ(); } }, 180); }
+  });
+}
+$('qBack').onclick = () => { if (qi === 0) { $('quizSheet').classList.remove('show'); return; } qi--; drawQ(); };
+$('qNext').onclick = () => {
+  const Q = QUESTIONS[qi];
+  if (Q.type === 'text') ans[Q.k] = $('qText').value.trim();
+  else if (!Q.optional && (Q.type === 'many' ? !(ans[Q.k] || []).length : ans[Q.k] === undefined)) { toast('Escolhe uma opção.'); return; }
+  if (qi < QUESTIONS.length - 1) { qi++; drawQ(); return; }
+  const d = ymd(nextThursday()); const o = {...ans, nome: nameOf(cfg.role), t: Date.now()};
+  db.q[d] = db.q[d] || {}; db.q[d][cfg.role] = o; save();
+  publish('q/' + d + '/' + cfg.role, o);
+  $('quizSheet').classList.remove('show');
+  maybeDecide(); render();
+  toast(db.r[d] ? 'Pronto! A matéria da semana já está escolhida.' : 'Respostas enviadas. Falta a outra pessoa.');
+};
+
+// ───────── definições ─────────
+let pendingRole = '';
+function openCfg(){
+  pendingRole = cfg.role; $('nameA').value = cfg.nameA; $('nameB').value = cfg.nameB; $('code').value = cfg.code;
+  drawRole(); $('cfgSheet').classList.add('show');
+}
+function drawRole(){ document.querySelectorAll('#roleChips .chip').forEach(b => b.classList.toggle('on', b.dataset.role === pendingRole)); }
+document.querySelectorAll('#roleChips .chip').forEach(b => b.onclick = () => { pendingRole = b.dataset.role; drawRole(); });
+$('btnCfg').onclick = openCfg;
+$('closeCfg').onclick = () => $('cfgSheet').classList.remove('show');
+$('saveCfg').onclick = async () => {
+  if (!pendingRole) { toast('Escolhe quem és.'); return; }
+  const code = $('code').value.trim().toUpperCase();
+  if (code.length < 6) { toast('O código é curto demais.'); return; }
+  const changed = code !== cfg.code;
+  cfg.role = pendingRole; cfg.code = code;
+  const nA = $('nameA').value.trim(), nB = $('nameB').value.trim();
+  if (nA || pendingRole === 'A') cfg.nameA = nA;   // o nome da outra pessoa só muda se for escrito
+  if (nB || pendingRole === 'B') cfg.nameB = nB;
+  if (changed) db = {q: {}, r: {}};
+  save(); $('cfgSheet').classList.remove('show');
+  if (changed) { await setupCrypto(); connect(); }
+  publish('n/' + cfg.role, {nome: nameOf(cfg.role), t: Date.now()});
+  render(); toast('Guardado.');
+};
+$('icsBtn').onclick = () => {
+  // calendário publicado pelo robô do GitHub (calendario.ics, ao lado da app)
+  const u = new URL('calendario.ics', location.href);
+  if (u.protocol === 'https:') location.href = 'webcal://' + u.host + u.pathname;
+  else toast('Abra a app pelo link do GitHub para ligar o calendário.');
+};
+
+function toast(t){ const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => e.style.display = 'none', 2600); }
+
+// ───────── arranque ─────────
+(async () => {
+  await setupCrypto(); render(); connect();
+  fetch('materias.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !Array.isArray(j.materias)) return;
+    const have = new Set(BIBLIOTECA.map(m => m.url));
+    j.materias.forEach(m => { if (m && m.id && m.url && TEMAS[m.tema] && !have.has(m.url)) { BIBLIOTECA.push({...m, tags: m.tags || [], auto: true}); have.add(m.url); } });
+    render();
+  }).catch(() => {});
+  if (!cfg.role) openCfg();
+  setInterval(render, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); clients.forEach(c => { if (!c.connected) c.reconnect(); }); } });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
