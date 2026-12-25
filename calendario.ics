@@ -286,4 +286,39 @@ DESCRIPTION:Estudo em família
 TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:vespera-2027-02-04@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270203T090000
+DURATION:PT15M
+SUMMARY:Amanhã há estudo: JW Broadcasting — programa mensal
+DESCRIPTION:Amanhã às 20:30 — JW Broadcasting — programa mensal\nhtt
+ ps://www.jw.org/pt-pt/biblioteca/videos/#pt-pt/categories/StudioMonthlyPr
+ ograms\n\nHá alguma alteração? Abram a app › Alterar esta semana.
+URL:https://www.jw.org/pt-pt/biblioteca/videos/#pt-pt/categories/StudioMon
+ thlyPrograms
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã há estudo: JW Broadcasting — programa mensal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:estudo-2027-02-04@estudo-familia
+DTSTAMP:20260101T000000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Lisbon:20270204T203000
+DURATION:PT60M
+SUMMARY:Estudo em família — JW Broadcasting — programa mensal
+DESCRIPTION:JW Broadcasting — programa mensal\nhttps://www.jw.org/pt-pt/
+ biblioteca/videos/#pt-pt/categories/StudioMonthlyPrograms
+URL:https://www.jw.org/pt-pt/biblioteca/videos/#pt-pt/categories/StudioMon
+ thlyPrograms
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Estudo em família — JW Broadcasting — programa mensal
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
 END:VCALENDAR
